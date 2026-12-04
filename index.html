@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Breach Protocol</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>BREACH PROTOCOL</h1>
+    <div class="timer">ВРЕМЯ: <span id="timer">--</span></div>
+  </header>
+
+  <nav class="levels" id="levels">
+    <button class="level-btn" data-level="0">Тренировка 2×2</button>
+    <button class="level-btn" data-level="1">Уровень 3×3</button>
+    <button class="level-btn" data-level="2">Финал 5×5</button>
+  </nav>
+
+  <main>
+    <section class="panel">
+      <h2>МАТРИЦА КОДОВ</h2>
+      <!-- Ячейки создаёт JS: <button class="cell">1C</button> -->
+      <div id="matrix" class="matrix"></div>
+    </section>
+
+    <section class="side">
+      <div class="panel">
+        <h2>БУФЕР</h2>
+        <!-- Слоты создаёт JS: <div class="slot">1C</div> -->
+        <div id="buffer" class="buffer"></div>
+      </div>
+
+      <div class="panel">
+        <h2>ПОСЛЕДОВАТЕЛЬНОСТИ</h2>
+        <!-- Строки создаёт JS: <div class="seq"><span class="code">1C</span>...</div> -->
+        <div id="sequences" class="sequences"></div>
+      </div>
+
+      <div id="status" class="status"></div>
+      <button id="restart" class="restart">ЗАНОВО</button>
+    </section>
+  </main>
+
+  <script src="constants.js"></script>
+  <script src="game.js"></script>
+  <script src="solution.js"></script>
+</body>
+</html>

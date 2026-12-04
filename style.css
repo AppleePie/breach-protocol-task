@@ -1,0 +1,216 @@
+* {
+  box-sizing: border-box;
+}
+
+/* Страница */
+body {
+  margin: 0;
+  padding: 24px;
+  background: #0b0c10;
+  color: #d0ed57;
+  font-family: 'Courier New', monospace;
+}
+
+/* Шапка: заголовок и таймер */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+/* Заголовок игры */
+h1 {
+  margin: 0;
+  letter-spacing: 4px;
+}
+
+/* Подписи блоков */
+h2 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: #8a9a3c;
+}
+
+/* Две колонки: поле и панель сбоку */
+main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+/* Правая колонка */
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 280px;
+}
+
+/* Рамка вокруг блока */
+.panel {
+  padding: 16px;
+  border: 1px solid #3b4414;
+  background: #11140a;
+}
+
+/* Кнопки уровней */
+.levels {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+/* Кнопка уровня */
+.level-btn {
+  padding: 8px 14px;
+  border: 1px solid #3b4414;
+  background: transparent;
+  color: #8a9a3c;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Выбранный уровень */
+.level-btn.active {
+  border-color: #d0ed57;
+  background: #d0ed57;
+  color: #0b0c10;
+}
+
+/* Сетка матрицы, размер — из переменной --size */
+.matrix {
+  display: grid;
+  grid-template-columns: repeat(var(--size, 5), 64px);
+  gap: 6px;
+}
+
+/* Ячейка матрицы */
+.cell {
+  height: 64px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #d0ed57;
+  font: inherit;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Доступна для хода */
+.cell.available {
+  border-color: #d0ed57;
+  background: rgba(208, 237, 87, 0.12);
+}
+
+/* Наведение на доступную */
+.cell.available:hover {
+  background: rgba(208, 237, 87, 0.35);
+}
+
+/* Уже выбрана */
+.cell.used {
+  color: #3b4414;
+  cursor: default;
+}
+
+/* Неактивная клетка */
+.cell:disabled {
+  cursor: default;
+}
+
+/* Приглушена (резерв) */
+.cell.dim {
+  color: #6b7a2a;
+}
+
+/* Ряд слотов буфера */
+.buffer {
+  display: flex;
+  gap: 6px;
+}
+
+/* Слот буфера */
+.slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #3b4414;
+}
+
+/* Слот занят */
+.slot.filled {
+  border-color: #d0ed57;
+}
+
+/* Список последовательностей */
+.sequences {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Одна последовательность */
+.seq {
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  border: 1px solid #3b4414;
+}
+
+/* Код внутри последовательности */
+.seq .code {
+  padding: 2px 6px;
+}
+
+/* Код совпал с концом буфера */
+.seq .code.matched {
+  background: #d0ed57;
+  color: #0b0c10;
+}
+
+/* Собрана целиком */
+.seq.done {
+  border-color: #5cff9d;
+  color: #5cff9d;
+}
+
+/* Собрать уже нельзя */
+.seq.failed {
+  border-color: #ff4d6d;
+  color: #ff4d6d;
+  opacity: 0.6;
+}
+
+/* Строка статуса */
+.status {
+  min-height: 28px;
+  font-size: 18px;
+}
+
+/* Победа */
+.status.won {
+  color: #5cff9d;
+}
+
+/* Поражение */
+.status.lost {
+  color: #ff4d6d;
+}
+
+/* Кнопка «ЗАНОВО» */
+.restart {
+  padding: 10px;
+  border: 1px solid #d0ed57;
+  background: transparent;
+  color: #d0ed57;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Наведение */
+.restart:hover {
+  background: rgba(208, 237, 87, 0.2);
+}
